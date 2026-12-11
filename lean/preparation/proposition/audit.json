@@ -1,0 +1,133 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The function is total on natural numbers, with its values at unrealized class counts unrestricted by the statement.",
+      "clause": "uniform-bound",
+      "conclusion": "For every admissible group the centre index must be at most the function value at that group’s class count.",
+      "definitions": "The argument of the function is the natural count of conjugacy classes of normalizers. Its value is a natural upper bound.",
+      "dependencies": "The target uses natural numbers for the function domain, the codomain and the finite centre index.",
+      "hypotheses": "The function must apply to each finite group of prime-power order that satisfies the strict count hypothesis and the normalizer condition.",
+      "nonvacuity": "The order-sixteen semidihedral example in the paper forces any such function to provide a bound at class count four.",
+      "quantifiers": "One existential function is chosen before the universally quantified prime and ambient group.",
+      "scope_and_credit": "Printed page 1174 explains boundedness in terms of the class count and discusses why dependence on the prime matters.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The prime two is included. Exponent zero admits the trivial group, whose two normalizer counts are equal.",
+      "clause": "finite-prime-power",
+      "conclusion": "In this domain the same bound controls the centre index whenever the remaining hypotheses hold.",
+      "definitions": "The order of a finite group is its natural cardinality. A prime-power order is expressed as the given prime raised to a natural exponent.",
+      "dependencies": "Mathlib supplies natural primality, powers and the cardinality of a finite type.",
+      "hypotheses": "The prime predicate, the finite group instances and the prime-power equality implement the stated domain.",
+      "nonvacuity": "The paper provides the semidihedral group of order sixteen as a finite group of order a power of two with a strict count gap.",
+      "quantifiers": "Every natural prime is tested and so is every finite group whose order is a power of that prime. The exponent is an existential witness for that group.",
+      "scope_and_credit": "The finite prime-power restriction comes directly from the second sentence of Question Three dot Three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The top subgroup is excluded from the proper-containment test, while it still occurs in the normalizer count.",
+      "clause": "normalizer-condition",
+      "conclusion": "The condition forms a premise of the same centre-index bound for the admissible finite groups.",
+      "definitions": "A subgroup other than the top subgroup is proper. The strict subgroup order expresses proper containment in its normalizer.",
+      "dependencies": "Mathlib provides the subgroup order and the subgroup normalizer used in the literal statement of the condition.",
+      "hypotheses": "The target retains the normalizer condition from the common setup. It follows from finite prime-power order because finite groups of prime-power order are nilpotent.",
+      "nonvacuity": "The order-sixteen example satisfies the normalizer condition as a finite group of prime-power order.",
+      "quantifiers": "The proper-containment test applies to every proper subgroup of each ambient group.",
+      "scope_and_credit": "Section One on printed page 1170 defines the normalizer condition used by the authors in Question Three dot Three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Conjugation preserves both the trivial subgroup and the whole group, giving the whole group as their normalizer.",
+      "clause": "normalizer-definition",
+      "conclusion": "The subgroup normalizer computed in this way is the value used to build the two counts.",
+      "definitions": "The set of elements whose conjugation sends the subgroup onto itself is precisely its subgroup normalizer.",
+      "dependencies": "Mathlib’s subgroup normalizer accepts the underlying set of the subgroup and returns a subgroup of the given ambient group.",
+      "hypotheses": "Conjugation is computed using the given group multiplication and inverses on the same ambient group.",
+      "nonvacuity": "The paper’s order-sixteen example has proper normalizer subgroups in addition to the whole group.",
+      "quantifiers": "For each subgroup, an element of the ambient group belongs to its normalizer exactly when conjugation by that element preserves the subgroup.",
+      "scope_and_credit": "The source uses subgroup normalizers in Section One and in both questions under Question Three dot Three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Multiple witnesses defining the same normalizer contribute a single element because the witness property is a proposition.",
+      "clause": "distinct-normalizers",
+      "conclusion": "The strict comparison uses the number of distinct normalizer subgroup values.",
+      "definitions": "The subtype consists of subgroup values admitting a normalizer witness. Its natural cardinality is the distinct normalizer count.",
+      "dependencies": "The encoding uses subtype equality by the underlying subgroup and natural cardinality of that finite subtype.",
+      "hypotheses": "All witness subgroups and all counted normalizer subgroups lie in the same finite ambient group.",
+      "nonvacuity": "The semidihedral example explicitly lists five distinct values and includes the ambient group among them.",
+      "quantifiers": "Every subgroup is available as a witness that a given subgroup value arises as a normalizer.",
+      "scope_and_credit": "The count is the first of the two counts defined in the introduction on printed page 1170.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The ambient group is fixed by all conjugations and contributes a singleton class of normalizer subgroups.",
+      "clause": "conjugacy-classes",
+      "conclusion": "The natural cardinality of the quotient counts the conjugacy classes and is the only input to the bound function.",
+      "definitions": "The membership equivalence identifies the second subgroup with the image of the first under conjugation. Identity, inverse and composition give an equivalence relation.",
+      "dependencies": "Lean’s quotient identifies the equivalence classes of the specified relation, and natural cardinality counts them in the finite setting.",
+      "hypotheses": "Both subgroup values belong to the normalizer subtype. Conjugation carries the normalizer of a subgroup to the normalizer of its conjugate.",
+      "nonvacuity": "The paper lists five normalizers in the order-sixteen example and identifies a conjugate pair, giving four classes.",
+      "quantifiers": "Two counted subgroup values are related when one ambient element gives the displayed membership equivalence for every ambient element.",
+      "scope_and_credit": "The source’s second normalizer count is set out on printed page 1170 and applied to Question Three dot Three on page 1174.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For the trivial group the top subgroup is the unique normalizer value and the unique normalizer class.",
+      "clause": "whole-group-normalizer",
+      "conclusion": "The top subgroup contributes one counted normalizer and one class, giving a positive value for each count.",
+      "definitions": "Conjugation preserves the ambient group, so the top subgroup is its own normalizer and is fixed under conjugacy.",
+      "dependencies": "Mathlib supplies the top subgroup and its normalizer. The quotient relation preserves the conjugacy class of the top subgroup.",
+      "hypotheses": "The proper-subgroup restriction belongs to the normalizer condition. The normalizer witness ranges over the full subgroup type.",
+      "nonvacuity": "In the order-sixteen example the paper explicitly includes the whole group in its list of distinct normalizers.",
+      "quantifiers": "The subgroup witness runs over all subgroups, including the top subgroup of the ambient group.",
+      "scope_and_credit": "The discussion of Theorem Two dot Two and the example on printed page 1172 include the class of the whole group.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The two counts remain finite for the trivial group and for abelian groups, where equality is possible.",
+      "clause": "finite-counts",
+      "conclusion": "Both counts can therefore be used as natural numbers in the strict comparison and the bound argument.",
+      "definitions": "A finite group has finitely many subgroups, so the subtype of normalizers and its conjugacy quotient are finite.",
+      "dependencies": "Finiteness passes from a finite group to its subsets, then to subgroup values, the normalizer subtype and its quotient.",
+      "hypotheses": "The explicit finiteness requirement on the class count in the first sentence of the source holds for every group in the second question.",
+      "nonvacuity": "The example of order sixteen has finite counts five and four and also satisfies the strict inequality.",
+      "quantifiers": "The finiteness assumption applies to every ambient group admitted by the group binder.",
+      "scope_and_credit": "The target uses the finite-group domain named by the authors on printed page 1174 to discharge finiteness of the counts.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal counts exclude the examples of nilpotency class two immediately preceding the source question.",
+      "clause": "strict-gap",
+      "conclusion": "The strict comparison is the final premise before the centre-index inequality.",
+      "definitions": "The name omega denotes the number of normalizer conjugacy classes, and the subtype cardinality counts the distinct normalizer subgroups.",
+      "dependencies": "The comparison is the strict order on natural cardinalities of the subtype and its finite quotient.",
+      "hypotheses": "The count of normalizer subgroups must exceed the class count. Equivalently there must be a class with at least two values.",
+      "nonvacuity": "The paper gives five normalizers and four conjugacy classes in the semidihedral group of order sixteen.",
+      "quantifiers": "The strict count comparison is tested separately for each finite group of prime-power order.",
+      "scope_and_credit": "The authors explicitly carry this strict comparison into Question Three dot Three after discussing the examples with equality.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The quotient always contains the identity coset. In an abelian group the quotient has order one and the strict comparison fails.",
+      "clause": "centre-index",
+      "conclusion": "The quotient cardinality has the claimed upper bound, with equality between that cardinality and the bound value allowed.",
+      "definitions": "The index of the centre is the number of cosets of the centre. Since the centre is normal, this is the cardinality of the quotient group.",
+      "dependencies": "Mathlib supplies the centre as a normal subgroup, its quotient and natural cardinality for the finite quotient.",
+      "hypotheses": "The ambient group is finite of prime-power order and meets the strict count hypothesis and the normalizer condition.",
+      "nonvacuity": "For the order-sixteen example the inequality requires a bound at four on its centre index, since the strict comparison holds there.",
+      "quantifiers": "The inequality is required for every group satisfying all premises, using the single previously chosen bound function.",
+      "scope_and_credit": "Printed page 1174 explicitly asks about the centre index in Question Three dot Three, after Question Three dot Two asks about the normalizer count.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f882b3bf7be0d2485b846bfb7b42f7f7d92e587845e58db0c519c7783aa7f8eb",
+  "repository": "lean4human/L4H-20261211-220118-EBA7-CentreIndexBoundForFinitePrimePowerGroups",
+  "reviewer_operation": "site-review-kFMlIGQpnvN0oqVtHS_2MYT9P-2xiryTRetiwoIejlE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The second sentence of Question Three dot Three on printed page 1174 retains the first sentence’s strict normalizer-count hypothesis and centre-index conclusion in the stated finite prime-power domain. The definitions and normalizer condition are checked against printed page 1170. Finiteness of the two counts follows from finiteness of the group. The frozen statement and Lean encode the same single natural-valued function of the class count, outside the universal quantification over primes and groups.",
+  "source_digest": "7785f7c2c452e40fcb2ad9c00a4af12cf269e24cacd5b67af33f64653039c110",
+  "target_id": "proposition"
+}

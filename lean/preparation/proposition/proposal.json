@@ -1,0 +1,132 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Does there exist a single function $B\\colon\\mathbb{N}\\to\\mathbb{N}$",
+      "id": "uniform-bound",
+      "lean_fragment": "∃ bound : ℕ → ℕ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The order of a finite $p$-group is $p^n$ for some $n\\in\\mathbb{N}$ and prime $p$.",
+      "id": "finite-prime-power",
+      "lean_fragment": "∀ (p : ℕ), p.Prime →\n      ∀ (G : Type) [Group G] [Finite G],\n        (∃ n : ℕ, Nat.card G = p ^ n) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Every finite $p$-group satisfies the normalizer condition $H<N_G(H)$ for each proper subgroup $H<G$.",
+      "id": "normalizer-condition",
+      "lean_fragment": "(∀ H : Subgroup G, H ≠ ⊤ → H < Subgroup.normalizer (H : Set G)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The normalizer is $N_G(H)=\\{g\\in G\\mid gHg^{-1}=H\\}$.",
+      "id": "normalizer-definition",
+      "lean_fragment": "N = Subgroup.normalizer (H : Set G)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "let $s(G)$ be the number of distinct normalizers $N_G(H)$ as $H$ ranges over all subgroups of $G$.",
+      "id": "distinct-normalizers",
+      "lean_fragment": "let Normalizers := {N : Subgroup G //\n          ∃ H : Subgroup G, N = Subgroup.normalizer (H : Set G)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\omega(G)$ be the number of conjugacy classes of these normalizers under conjugation by elements of $G$",
+      "id": "conjugacy-classes",
+      "lean_fragment": "let NormalizerClasses := Quot (fun (M N : Normalizers) =>\n          ∃ g : G, ∀ x : G, x ∈ M.val ↔ g * x * g⁻¹ ∈ N.val)\n        let omega := Nat.card NormalizerClasses",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The counts include $N_G(G)=G$ and its conjugacy class.",
+      "id": "whole-group-normalizer",
+      "lean_fragment": "∃ H : Subgroup G, N = Subgroup.normalizer (H : Set G)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Both counts are finite.",
+      "id": "finite-counts",
+      "lean_fragment": "∀ (G : Type) [Group G] [Finite G],",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "with $s(G)>\\omega(G)$",
+      "id": "strict-gap",
+      "lean_fragment": "omega < Nat.card Normalizers →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "[G:Z(G)]\\le B(\\omega(G))",
+      "id": "centre-index",
+      "lean_fragment": "Nat.card (G ⧸ Subgroup.center G) ≤ bound omega",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-8c8e9775fb86a6d2cf00e39b44a1fd7b3fd8567a",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement counts distinct subgroup normalizers and their conjugacy classes within the ambient group. It asks for one natural-number bound, depending only on the class count, on the size of the quotient by the centre.",
+      "credit": "Leire Legarreta, Carmela Sica, Maria Tota and Norberto Gavioli posed this finite prime-power question on printed page 1174 of their 2010 paper, On the Number of Normalizers and Conjugacy Classes of Normalizers.",
+      "motivation": "The authors ask whether the number of conjugacy classes of normalizers alone controls the centre index of a finite group of prime-power order when the number of distinct normalizers exceeds the number of those classes. The same bound is to work for every prime.",
+      "statement": "For a finite $p$-group $G$, let $s(G)$ be the number of distinct normalizers $N_G(H)$ as $H$ ranges over all subgroups of $G$. Let $\\omega(G)$ be the number of conjugacy classes of these normalizers under conjugation by elements of $G$, and let $Z(G)$ be the centre of $G$. Does there exist a single function $B\\colon\\mathbb{N}\\to\\mathbb{N}$ such that for every prime $p$ and every finite $p$-group $G$ with $s(G)>\\omega(G)$, one has $[G:Z(G)]\\le B(\\omega(G))$?",
+      "title": "Bounding the centre index of finite groups of prime-power order"
+    },
+    "zh": {
+      "contribution": "形式化对所有子群的正规化子按子群去重，在原群内取其共轭类，并将中心商群的阶与仅由正规化子共轭类数决定的自然数上界比较。",
+      "credit": "Leire Legarreta、Carmela Sica、Maria Tota 和 Norberto Gavioli 在二零一零年发表的《On the Number of Normalizers and Conjugacy Classes of Normalizers》印刷版第 1174 页提出了这项有限素数幂阶群子问。",
+      "motivation": "原作者询问，在不同正规化子的个数严格超过其共轭类数时，能否仅凭正规化子共轭类数控制有限素数幂阶群的中心指数，并要求同一个界适用于所有素数。",
+      "statement": "对有限 $p$ 群 $G$，令 $s(G)$ 为 $H$ 遍历 $G$ 的所有子群时所得不同正规化子 $N_G(H)$ 的个数。令 $\\omega(G)$ 为这些正规化子在 $G$ 内的共轭类个数，令 $Z(G)$ 为 $G$ 的中心。是否存在一个统一的函数 $B\\colon\\mathbb{N}\\to\\mathbb{N}$，使对每个素数 $p$ 和每个满足 $s(G)>\\omega(G)$ 的有限 $p$ 群 $G$，都有 $[G:Z(G)]\\le B(\\omega(G))$？",
+      "title": "有限素数幂阶群的中心指数界"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-220118-EBA7-CentreIndexBoundForFinitePrimePowerGroups",
+  "review_scope": {
+    "boundary_cases": "Exponent zero admits the trivial group. The whole group contributes a normalizer and a conjugacy class. Whenever the two counts are equal, the strict hypothesis leaves the conclusion unrequired.",
+    "correspondence": {
+      "conclusion": "The centre index is at most the value of a single natural-number bound function evaluated at the number of conjugacy classes of normalizers.",
+      "correspondence": "The existential function precedes the prime and group binders. The subtype indexes distinct subgroup values, the quotient identifies conjugate values, and the two natural cardinalities implement the strict hypothesis and the centre-index bound.",
+      "definitions": "Each counted normalizer is the normalizer subgroup of some subgroup of the ambient group. Conjugacy of normalizers uses conjugation inside that group, and the centre index is the size of the quotient by the centre.",
+      "hypotheses": "The ambient group is finite with order a power of a prime. The normalizer condition holds for such groups and is also stated explicitly. The number of distinct normalizers must be strictly larger than the number of their conjugacy classes.",
+      "reviewer": "site-review-kFMlIGQpnvN0oqVtHS_2MYT9P-2xiryTRetiwoIejlE",
+      "scope": "This registration covers the original authors’ separately posed finite prime-power question. The first question of Question Three dot Three ranges over general groups satisfying the normalizer condition, and Question Three dot Two asks for a bound on the normalizer count.",
+      "source_statement": "The second question of Question Three dot Three on printed page 1174 explicitly asks for the centre-index bound in finite groups of prime-power order. Section One on printed page 1170 supplies the two counts and the normalizer condition."
+    },
+    "dependencies": "The target imports Mathlib for group and subgroup operations, normalizers, the centre and its quotient, and natural cardinality. The usual normalizer condition for finite groups of prime-power order justifies retaining the explicitly stated source condition.",
+    "domains": "Natural numbers index primes, exponents, counts and bound values. Every finite group has a presentation on a finite type in the universe of the frozen group binder, with group isomorphism preserving both counts and the centre index.",
+    "nonvacuity": "The semidihedral group of order sixteen on printed page 1172 has five distinct normalizers and four conjugacy classes. It lies in the prime-power domain and satisfies the strict hypothesis.",
+    "preparer": "site-publication-8c8e9775fb86a6d2cf00e39b44a1fd7b3fd8567a",
+    "reviewer": "site-review-kFMlIGQpnvN0oqVtHS_2MYT9P-2xiryTRetiwoIejlE",
+    "source_sha256": "7785f7c2c452e40fcb2ad9c00a4af12cf269e24cacd5b67af33f64653039c110",
+    "target_digest": "0dbda9d3dcac8da180f63d18a98de0226c0047758f11ad00f178cca4b380f29b"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Leire Legarreta",
+      "Carmela Sica",
+      "Maria Tota",
+      "Norberto Gavioli"
+    ],
+    "locator": "Second part of Question Three dot Three, printed page 1174, with definitions in Section One, printed page 1170.",
+    "path": "README.md",
+    "prior_credit": "Leire Legarreta, Carmela Sica, Maria Tota and Norberto Gavioli posed this finite prime-power case in their 2010 paper.",
+    "revision": "8c8e9775fb86a6d2cf00e39b44a1fd7b3fd8567a",
+    "sha256": "7785f7c2c452e40fcb2ad9c00a4af12cf269e24cacd5b67af33f64653039c110"
+  },
+  "source_digest": "7785f7c2c452e40fcb2ad9c00a4af12cf269e24cacd5b67af33f64653039c110",
+  "sources": {
+    "README.md": {
+      "sha256": "7785f7c2c452e40fcb2ad9c00a4af12cf269e24cacd5b67af33f64653039c110"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∃ bound : ℕ → ℕ,\n    ∀ (p : ℕ), p.Prime →\n      ∀ (G : Type) [Group G] [Finite G],\n        (∃ n : ℕ, Nat.card G = p ^ n) →\n        (∀ H : Subgroup G, H ≠ ⊤ → H < Subgroup.normalizer (H : Set G)) →\n        let Normalizers := {N : Subgroup G //\n          ∃ H : Subgroup G, N = Subgroup.normalizer (H : Set G)}\n        let NormalizerClasses := Quot (fun (M N : Normalizers) =>\n          ∃ g : G, ∀ x : G, x ∈ M.val ↔ g * x * g⁻¹ ∈ N.val)\n        let omega := Nat.card NormalizerClasses\n        omega < Nat.card Normalizers →\n          Nat.card (G ⧸ Subgroup.center G) ≤ bound omega\n",
+    "state": "preparing",
+    "target_digest": "0dbda9d3dcac8da180f63d18a98de0226c0047758f11ad00f178cca4b380f29b"
+  },
+  "target_id": "proposition"
+}

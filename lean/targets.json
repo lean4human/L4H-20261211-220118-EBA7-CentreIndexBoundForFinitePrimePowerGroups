@@ -24,6 +24,30 @@
           "value": "本问要求用正规化子共轭类数定量控制有限素数幂阶群的中心指数，适用范围为正规化子个数严格多于共轭类个数的群。同一个界须对所有素数适用。"
         }
       },
+      "review": {
+        "boundary_cases": "Exponent zero admits the trivial group. The whole group contributes a normalizer and a conjugacy class. Whenever the two counts are equal, the strict hypothesis leaves the conclusion unrequired.",
+        "correspondence": {
+          "conclusion": "The centre index is at most the value of a single natural-number bound function evaluated at the number of conjugacy classes of normalizers.",
+          "correspondence": "The existential function precedes the prime and group binders. The subtype indexes distinct subgroup values, the quotient identifies conjugate values, and the two natural cardinalities implement the strict hypothesis and the centre-index bound.",
+          "definitions": "Each counted normalizer is the normalizer subgroup of some subgroup of the ambient group. Conjugacy of normalizers uses conjugation inside that group, and the centre index is the size of the quotient by the centre.",
+          "hypotheses": "The ambient group is finite with order a power of a prime. The normalizer condition holds for such groups and is also stated explicitly. The number of distinct normalizers must be strictly larger than the number of their conjugacy classes.",
+          "reviewer": "site-review-kFMlIGQpnvN0oqVtHS_2MYT9P-2xiryTRetiwoIejlE",
+          "scope": "This registration covers the original authors’ separately posed finite prime-power question. The first question of Question Three dot Three ranges over general groups satisfying the normalizer condition, and Question Three dot Two asks for a bound on the normalizer count.",
+          "source_statement": "The second question of Question Three dot Three on printed page 1174 explicitly asks for the centre-index bound in finite groups of prime-power order. Section One on printed page 1170 supplies the two counts and the normalizer condition."
+        },
+        "dependencies": "The target imports Mathlib for group and subgroup operations, normalizers, the centre and its quotient, and natural cardinality. The usual normalizer condition for finite groups of prime-power order justifies retaining the explicitly stated source condition.",
+        "domains": "Natural numbers index primes, exponents, counts and bound values. Every finite group has a presentation on a finite type in the universe of the frozen group binder, with group isomorphism preserving both counts and the centre index.",
+        "evidence": {
+          "audit_sha256": "b9f302831c3700c43856ca2143b48eaa3c64148b75b25b3f9b69a7988bfe9acf",
+          "owner_pull_request": 1,
+          "proposal_sha256": "f882b3bf7be0d2485b846bfb7b42f7f7d92e587845e58db0c519c7783aa7f8eb"
+        },
+        "nonvacuity": "The semidihedral group of order sixteen on printed page 1172 has five distinct normalizers and four conjugacy classes. It lies in the prime-power domain and satisfies the strict hypothesis.",
+        "preparer": "site-publication-8c8e9775fb86a6d2cf00e39b44a1fd7b3fd8567a",
+        "reviewer": "site-review-kFMlIGQpnvN0oqVtHS_2MYT9P-2xiryTRetiwoIejlE",
+        "source_sha256": "7785f7c2c452e40fcb2ad9c00a4af12cf269e24cacd5b67af33f64653039c110",
+        "target_digest": "0dbda9d3dcac8da180f63d18a98de0226c0047758f11ad00f178cca4b380f29b"
+      },
       "source": {
         "authors": [
           "Leire Legarreta",
@@ -37,7 +61,7 @@
         "revision": "8c8e9775fb86a6d2cf00e39b44a1fd7b3fd8567a",
         "sha256": "7785f7c2c452e40fcb2ad9c00a4af12cf269e24cacd5b67af33f64653039c110"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "0dbda9d3dcac8da180f63d18a98de0226c0047758f11ad00f178cca4b380f29b"
     }
   }
