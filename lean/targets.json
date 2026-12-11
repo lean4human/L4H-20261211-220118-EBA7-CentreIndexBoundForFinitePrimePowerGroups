@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-220118-EBA7-CentreIndexBoundForFinitePrimePowerGroups",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a finite $p$-group $G$, let $s(G)$ be the number of distinct normalizers $N_G(H)$ as $H$ ranges over all subgroups of $G$. Let $\\omega(G)$ be the number of conjugacy classes of these normalizers under conjugation by elements of $G$, and let $Z(G)$ be the centre of $G$. Does there exist a single function $B\\colon\\mathbb{N}\\to\\mathbb{N}$ such that for every prime $p$ and every finite $p$-group $G$ with $s(G)>\\omega(G)$, one has $[G:Z(G)]\\le B(\\omega(G))$?",
+          "title": "Bounding the centre index of finite groups of prime-power order",
+          "value": "The question asks for quantitative control of the centre index by the number of normalizer conjugacy classes in finite groups of prime-power order with more normalizers than such classes. The same bound must work across all primes."
+        },
+        "zh": {
+          "statement": "对有限 $p$ 群 $G$，令 $s(G)$ 为 $H$ 遍历 $G$ 的所有子群时所得不同正规化子 $N_G(H)$ 的个数。令 $\\omega(G)$ 为这些正规化子在 $G$ 内的共轭类个数，令 $Z(G)$ 为 $G$ 的中心。是否存在一个统一的函数 $B\\colon\\mathbb{N}\\to\\mathbb{N}$，使对每个素数 $p$ 和每个满足 $s(G)>\\omega(G)$ 的有限 $p$ 群 $G$，都有 $[G:Z(G)]\\le B(\\omega(G))$？",
+          "title": "有限素数幂阶群的中心指数界",
+          "value": "本问要求用正规化子共轭类数定量控制有限素数幂阶群的中心指数，适用范围为正规化子个数严格多于共轭类个数的群。同一个界须对所有素数适用。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Leire Legarreta",
+          "Carmela Sica",
+          "Maria Tota",
+          "Norberto Gavioli"
+        ],
+        "locator": "Second part of Question Three dot Three, printed page 1174, with definitions in Section One, printed page 1170.",
+        "path": "README.md",
+        "prior_credit": "Leire Legarreta, Carmela Sica, Maria Tota and Norberto Gavioli posed this finite prime-power case in their 2010 paper.",
+        "revision": "8c8e9775fb86a6d2cf00e39b44a1fd7b3fd8567a",
+        "sha256": "7785f7c2c452e40fcb2ad9c00a4af12cf269e24cacd5b67af33f64653039c110"
+      },
+      "state": "preparing",
+      "target_digest": "0dbda9d3dcac8da180f63d18a98de0226c0047758f11ad00f178cca4b380f29b"
+    }
+  }
 }
